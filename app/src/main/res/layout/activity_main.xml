@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F5F5">
+
+    <ImageView
+        android:id="@+id/headerImage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:src="@drawable/img_flight_header"
+        android:scaleType="fitXY"
+        android:adjustViewBounds="true"
+        android:contentDescription="Informations sur le vol (DEL vers BLR)"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:src="@drawable/img_flight_header"/>
+    <LinearLayout
+    android:id="@+id/filterBar"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:padding="8dp"
+    android:background="@android:color/white"
+    app:layout_constraintTop_toBottomOf="@id/headerImage">
+        <Button
+    android:layout_width="wrap_content"
+    android:layout_height="36dp"
+    android:text="Low to High"
+    android:textColor="#6C19D8"
+    style="@style/Widget.AppCompat.Button.Borderless"
+    android:paddingHorizontal="12dp"/>
+
+        <Button
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:text="Filter in tag"
+            android:textColor="#6C19D8"
+            style="@style/Widget.AppCompat.Button.Borderless"
+            android:paddingHorizontal="12dp"/>
+
+        <Button
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:text="Airlines Type"
+            android:textColor="#6C19D8"
+            style="@style/Widget.AppCompat.Button.Borderless"
+            android:paddingHorizontal="12dp"/>
+
+
+    <ImageView
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:src="@drawable/ic_filter"
+        android:layout_marginStart="8dp"
+        android:padding="6dp" />
+</LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:paddingHorizontal="8dp"
+        android:clipToPadding="false"
+        app:layout_constraintTop_toBottomOf="@id/filterBar"
+        app:layout_constraintBottom_toBottomOf="parent"
+        tools:listitem="@layout/item_flight" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cardView"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="8dp"
+    android:layout_marginTop="8dp"
+    android:layout_marginBottom="12dp"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="4dp"
+    android:backgroundTint="#FFFFFF">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+
+        <ImageView
+            android:id="@+id/airlineLogo"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@drawable/ic_airline_placeholder"
+            android:contentDescription="Logo de la compagnie aérienne"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/airlineName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="Indigo"
+            android:textColor="#333333"
+            android:textSize="14sp"
+            app:layout_constraintStart_toEndOf="@id/airlineLogo"
+            app:layout_constraintTop_toTopOf="@id/airlineLogo"
+            app:layout_constraintBottom_toBottomOf="@id/airlineLogo"
+            tools:text="Indigo"/>
+
+        <LinearLayout
+            android:id="@+id/priceContainer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toTopOf="@id/promotedBadge">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/ic_price_tag" app:tint="#FF9800"
+                android:contentDescription="Icône de prix"/>
+
+            <TextView
+                android:id="@+id/price"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:text="7,319"
+                android:textColor="#FF9800"
+                android:textSize="19sp"
+                android:textStyle="bold"
+                tools:text="7,319"/>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/promotedBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="390 × 244" android:textColor="#FFFFFF"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/priceContainer"
+            tools:ignore="HardcodedText" />
+
+
+        <TextView
+            android:id="@+id/departureTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="06:30"
+            android:textColor="#000000"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/airlineLogo"
+            tools:text="06:30" />
+
+        <TextView
+            android:id="@+id/departureCity"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="DEL"
+            android:textColor="#000000"
+            android:textSize="12sp"
+            android:layout_marginTop="2dp"
+            app:layout_constraintStart_toStartOf="@id/departureTime"
+            app:layout_constraintTop_toBottomOf="@id/departureTime"
+            tools:text="DEL" />
+
+        <TextView
+            android:id="@+id/duration"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="04h 15m"
+            android:textColor="#9C27B0"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toEndOf="@id/departureTime"
+            app:layout_constraintEnd_toStartOf="@id/arrivalTime"
+            app:layout_constraintTop_toTopOf="@id/departureTime"
+            app:layout_constraintBottom_toBottomOf="@id/departureTime"
+            tools:text="04h 15m"
+            app:layout_constraintHorizontal_bias="0.45"/> <TextView
+        android:id="@+id/arrivalTime"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="10:45"
+        android:textColor="#000000"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toStartOf="@id/priceContainer"
+        app:layout_constraintTop_toTopOf="@id/departureTime"
+        tools:text="10:45"
+        android:layout_marginEnd="16dp"/>
+
+        <TextView
+            android:id="@+id/arrivalCity"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="BLR"
+            android:textColor="#000000"
+            android:textSize="12sp"
+            android:layout_marginTop="2dp"
+            app:layout_constraintEnd_toEndOf="@id/arrivalTime"
+            app:layout_constraintTop_toBottomOf="@id/arrivalTime"
+            tools:text="BLR" />
+
+        <TextView
+            android:id="@+id/mealBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Free Meal"
+            android:textColor="#999999"
+            android:textSize="11sp"
+            app:layout_constraintStart_toStartOf="@id/departureCity"
+            app:layout_constraintTop_toBottomOf="@id/departureCity"
+            tools:text="Free Meal" />
+
+        <TextView
+            android:id="@+id/promoCode"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:text="Use Code : Flyaway60 and get 60% instant cashback"
+            android:textColor="#00BCD4"
+            android:textSize="11sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/mealBadge"
+            tools:text="Use Code : Flyaway60 and get 60% instant cashback" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</com.google.android.material.card.MaterialCardView>
